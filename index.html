@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A premium, dependency-free Task Manager app showcasing advanced DOM concepts: Attributes vs Properties, Event Delegation, propagation mechanisms, and the rendering pipeline.">
+    <title>MyTask — Premium DOM Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Header -->
+        <header class="app-header glass-panel" id="app-header">
+            <div class="brand-section">
+                <div class="logo-icon">MT</div>
+                <div class="brand-details">
+                    <h1 class="brand-title">My Task</h1>
+                </div>
+            </div>
+
+            <div class="header-controls">
+                <!-- Task Counters (Bonus) -->
+                <div class="stats-header-bar" id="stats-bar">
+                    <div class="stat-pill total">
+                        <span>Total</span>
+                        <span class="count" id="total-counter">0</span>
+                    </div>
+                    <div class="stat-pill pending">
+                        <span>Pending</span>
+                        <span class="count" id="pending-counter">0</span>
+                    </div>
+                    <div class="stat-pill completed">
+                        <span>Completed</span>
+                        <span class="count" id="completed-counter">0</span>
+                    </div>
+                </div>
+
+                <!-- Dark Mode / Light Mode Switch (Req 4) -->
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle dark mode">
+                    <!-- Sun Icon -->
+                    <svg class="sun-icon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <!-- Moon Icon -->
+                    <svg class="moon-icon" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Dashboard Grid -->
+        <main class="main-grid">
+
+            <!-- Left Column: Controls and Attributes Sandbox -->
+            <aside class="left-column" style="display: flex; flex-direction: column; gap: 2rem;">
+
+                <!-- Task Creation (Req 1) -->
+                <section class="panel-section glass-panel">
+                    <h2 class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--primary);">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                        Create Task
+                    </h2>
+                    <form id="task-form" class="sandbox-container" novalidate>
+                        <div class="form-group">
+                            <label for="task-title">Task Title</label>
+                            <input type="text" id="task-title" placeholder="What needs to be done?" required
+                                autocomplete="off">
+                        </div>
+                        <div class="form-group">
+                            <label for="task-category">Category</label>
+                            <select id="task-category">
+                                <option value="work">💼 Work</option>
+                                <option value="personal">🏠 Personal</option>
+                                <option value="urgent">🔥 Urgent</option>
+                                <option value="ideas">💡 Ideas</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" id="add-task-btn">
+                            Create Task Card
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Attributes vs Properties Sandbox (Req 2) -->
+                <section class="panel-section glass-panel sandbox-card">
+                    <h2 class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--primary);">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        Attributes vs Properties
+                    </h2>
+                    <div class="sandbox-container">
+                        <p class="sandbox-explanation" style="margin-bottom: 0.5rem;">
+                            <strong>Attributes</strong> represent the initial state in the HTML markup.
+                            <strong>Properties</strong> represent the current state in the browser's DOM tree.
+                        </p>
+
+                        <div class="form-group">
+                            <label for="sandbox-input">Demo Input Box</label>
+                            <input type="text" id="sandbox-input" value="Original Attribute Value" autocomplete="off">
+                        </div>
+
+                        <div class="sandbox-grid">
+                            <div class="sandbox-output-block">
+                                <span class="output-label">input.value (Property)</span>
+                                <span class="output-value" id="prop-value-out">"Original Attribute Value"</span>
+                            </div>
+                            <div class="sandbox-output-block">
+                                <span class="output-label">getAttribute("value")</span>
+                                <span class="output-value" id="attr-value-out">"Original Attribute Value"</span>
+                            </div>
+                        </div>
+
+                        <div class="sandbox-controls">
+                            <button type="button" class="btn btn-secondary" id="btn-set-attr"
+                                style="flex: 1; padding: 0.6rem; font-size: 0.8rem;">
+                                setAttribute("value", "Hello!")
+                            </button>
+                            <button type="button" class="btn btn-secondary" id="btn-set-prop"
+                                style="flex: 1; padding: 0.6rem; font-size: 0.8rem;">
+                                .value = "Goodbye!"
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+
+            <!-- Center Column: Task View Dashboard -->
+            <section class="center-column glass-panel panel-section" style="min-height: 500px;">
+                <div class="task-controls-bar">
+                    <h2 class="panel-title" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+                        Tasks
+                    </h2>
+
+                    <!-- Search & Clear (Bonus) -->
+                    <div class="search-filter-box">
+                        <div class="search-input-wrapper">
+                            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" id="search-tasks" placeholder="Search tasks..." autocomplete="off"
+                                style="padding: 0.5rem 1rem 0.5rem 2.2rem; font-size: 0.85rem;">
+                        </div>
+                        <button type="button" class="btn btn-danger" id="clear-all-btn"
+                            style="padding: 0.5rem 1rem; font-size: 0.85rem;">
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Category Filtering Tabs (Bonus) -->
+                <div class="filter-tabs" id="category-filter-tabs">
+                    <button class="filter-tab active" data-filter="all">All Tasks</button>
+                    <button class="filter-tab" data-filter="work">Work</button>
+                    <button class="filter-tab" data-filter="personal">Personal</button>
+                    <button class="filter-tab" data-filter="urgent">Urgent</button>
+                    <button class="filter-tab" data-filter="ideas">Ideas</button>
+                </div>
+
+                <!-- Dynamically populated Tasks Container (Req 6 - Event Delegation) -->
+                <div class="tasks-container" id="tasks-list-container">
+                    <!-- Dynamic tasks will be appended here -->
+                    <div class="empty-state" id="empty-state-view">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                        <p style="font-weight: 500;">No tasks found</p>
+                        <p style="font-size: 0.85rem; max-width: 250px;">Create a task to get started, or refine your
+                            search filters.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Column: Educational Playground (Event Propagation & Pipeline) -->
+            <aside class="right-column educational-column" style="display: flex; flex-direction: column; gap: 2rem;">
+
+                <!-- Event Propagation Demonstration (Req 7) -->
+                <section class="panel-section glass-panel propagation-simulator">
+                    <h2 class="panel-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="color: var(--primary);">
+                            <path
+                                d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z">
+                            </path>
+                            <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                            <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                        </svg>
+                        Event Propagation Simulator
+                    </h2>
+
+                    <div class="sandbox-container">
+                        <p class="sandbox-explanation">
+                            Configure the listening mode, click the <strong>Child Button</strong>, and watch the event
+                            flow sequentially across elements.
+                        </p>
+
+                        <!-- Prop Options -->
+                        <div class="propagation-options">
+                            <label class="toggle-group">
+                                <input type="radio" name="prop-mode" value="bubbling" checked>
+                                <span>Bubbling (Up)</span>
+                            </label>
+                            <label class="toggle-group">
+                                <input type="radio" name="prop-mode" value="capturing">
+                                <span>Capturing (Down)</span>
+                            </label>
+                        </div>
+
+                        <!-- Grandparent > Parent > Child nested structure -->
+                        <div class="simulator-box grandparent-box" id="grandparent-element">
+                            <span class="simulator-label">Grandparent Box</span>
+
+                            <div class="simulator-box parent-box" id="parent-element">
+                                <span class="simulator-label">Parent Box</span>
+
+                                <button type="button" class="child-btn" id="child-button">
+                                    Child Button
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Mini Virtual Console log -->
+                        <div class="virtual-console">
+                            <div class="console-header">
+                                <span class="console-title">Execution Console</span>
+                                <button type="button" class="console-clear" id="console-clear-btn">Clear</button>
+                            </div>
+                            <div id="virtual-console-lines">
+                                <div class="console-line info">Waiting for click event propagation...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+
+        </main>
+
+        <!-- Browser Rendering Pipeline (Req 8) -->
+        <section class="glass-panel pipeline-section" id="rendering-pipeline">
+            <div class="pipeline-header">
+                <h2>Browser Rendering Pipeline</h2>
+                <p>An interactive visualization showing how a browser converts HTML and CSS text source code into pixels
+                    on your display.</p>
+            </div>
+
+            <div class="pipeline-diagram">
+
+                <!-- Double Tracks: HTML Track & CSS Track -->
+                <div class="pipeline-tracks">
+                    <!-- HTML Track -->
+                    <div class="pipeline-track">
+                        <h3 class="track-title">HTML Flow</h3>
+
+                        <div class="pipeline-step">
+                            <div class="step-num">1</div>
+                            <h4>HTML Source Code</h4>
+                            <p>The raw bytes of the index.html document are loaded from network sockets or disk.</p>
+                        </div>
+
+                        <div class="pipeline-connector">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"></path>
+                            </svg>
+                        </div>
+
+                        <div class="pipeline-step">
+                            <div class="step-num">2</div>
+                            <h4>Parsing & Tokenization</h4>
+                            <p>Characters are parsed into distinct tokens based on tags (e.g. StartTag & EndTag tokens)
+                                utilizing states.</p>
+                        </div>
+
+                        <div class="pipeline-connector">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"></path>
+                            </svg>
+                        </div>
+
+                        <div class="pipeline-step">
+                            <div class="step-num">3</div>
+                            <h4>DOM Tree Creation</h4>
+                            <p>Tokens are converted to node objects linked together hierarchically, creating the
+                                Document Object Model.</p>
+                        </div>
+                    </div>
+
+                    <!-- CSS Track -->
+                    <div class="pipeline-track">
+                        <h3 class="track-title">CSS Flow</h3>
+
+                        <div class="pipeline-step">
+                            <div class="step-num">1</div>
+                            <h4>CSS Source Code</h4>
+                            <p>Raw CSS text definitions are loaded from style sheets or inline styles.</p>
+                        </div>
+
+                        <div class="pipeline-connector">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"></path>
+                            </svg>
+                        </div>
+
+                        <div class="pipeline-step">
+                            <div class="step-num">2</div>
+                            <h4>Style Sheet Parsing</h4>
+                            <p>Styles rules are parsed by the CSS tokenizer to match selector patterns against elements.
+                            </p>
+                        </div>
+
+                        <div class="pipeline-connector">
+                            <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3"></path>
+                            </svg>
+                        </div>
+
+                        <div class="pipeline-step">
+                            <div class="step-num">3</div>
+                            <h4>CSSOM Tree Creation</h4>
+                            <p>The CSS Object Model defines hierarchical styling maps, cascade rules, and styles for
+                                nodes.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Connector to unified Flow -->
+                <div class="pipeline-connector" style="margin: 0.5rem 0;">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                        style="transform: rotate(0); width: 44px; height: 44px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5L12 21m0 0l-7.5-7.5M12 21V3">
+                        </path>
+                    </svg>
+                </div>
+
+                <!-- Render, Layout, Painting unified Track -->
+                <div class="unified-track">
+                    <h3 class="track-title" style="border-left-color: #a855f7; color: #a855f7; margin-bottom: 0.5rem;">
+                        Visual Rendering Flow</h3>
+
+                    <div class="unified-flow">
+                        <!-- Step 4: Render Tree -->
+                        <div class="unified-step">
+                            <div class="icon-container">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4>Render Tree</h4>
+                            <p>DOM and CSSOM are combined. It only contains visible nodes (elements styled display:none
+                                are excluded).</p>
+                        </div>
+
+                        <!-- Step 5: Layout -->
+                        <div class="unified-step">
+                            <div class="icon-container">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M3.75 3.75v16.5h16.5V3.75H3.75zm1.5 1.5h13.5v13.5H5.25V5.25zM7.5 7.5v9h9v-9h-9z">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4>Layout / Reflow</h4>
+                            <p>Calculates the geometry, dimensions, margin, border, padding, and precise coordinate
+                                position of each visible node.</p>
+                        </div>
+
+                        <!-- Step 6: Paint -->
+                        <div class="unified-step">
+                            <div class="icon-container">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M9.53 16.122l9.37-9.37a2.25 2.25 0 113.182 3.182l-9.37 9.37a4.5 4.5 0 01-2.242 1.323l-3.25.812a.75.75 0 01-.904-.904l.812-3.25a4.5 4.5 0 011.323-2.242zm0 0L19.5 6.75M9 5.25h1.5m-1.5 3h1.5m-1.5 3h3m-3 3h3M3.75 20.25h16.5">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4>Painting</h4>
+                            <p>Fills in pixels onto layers. Draws backgrounds, text, borders, shadows, and images based
+                                on computed styles.</p>
+                        </div>
+
+                        <!-- Step 7: Composition -->
+                        <div class="unified-step">
+                            <div class="icon-container">
+                                <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+                                    viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M6 6.878V6a2.25 2.25 0 012.25-2.25h7.5A2.25 2.25 0 0118 6v.878m-12 0c.235-.083.487-.128.75-.128h10.5c.263 0 .515.045.75.128m-12 0A2.25 2.25 0 004.5 9v.878m13.5-3A2.25 2.25 0 0119.5 9v.878m-15 0a2.247 2.247 0 00-.75 1.622v4c0 1.24.1 2.458.293 3.646a.75.75 0 00.736.63h14.442a.75.75 0 00.736-.63c.193-1.188.293-2.406.293-3.646v-4c0-.62-.25-1.18-.659-1.584A2.247 2.247 0 0019.5 9.878">
+                                    </path>
+                                </svg>
+                            </div>
+                            <h4>Composition</h4>
+                            <p>Sends layers to the GPU, composite them into a single frame, and displays pixels on
+                                screen (prevents complete paints for translations/animations).</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 AetherTask DOM Orchestrator. Designed with pure CSS & Vanilla JavaScript.</p>
+        </footer>
+
+    </div>
+
+    <!-- Script Entry -->
+    <script src="app.js"></script>
+</body>
+
+</html>
